@@ -319,6 +319,8 @@ class Handler:
         try:
             if connectionType.lower() == "simple":
                 connection = SimpleConnection(self, connectionConfig)
+            elif connectionType.lower() == "conversion":
+                connection = ConversionConnection(self, connectionConfig)
             elif connectionType.lower() == "conditional":
                 connection = ConditionalConnection(self, connectionConfig)
             elif connectionType.lower() == "custom":

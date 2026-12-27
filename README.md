@@ -77,3 +77,28 @@ While the example above doesn't seem to be very complex at first glance, there i
  - "Ok, but I need the transformation to be non-linear" => In this case, you can just write your own python function, where you do, what ever you want, and then reference this function in the connection. (We don't have a simple, documented example for this yet. However you can have a glance at DemoConfigs/Misc/UV_Example, where we implemented a complex state-machine whith this)
 
 And there is still a **lot** more, you can do with this system. (like for example chaining connections, connections with multiple inputs and/or outputs, virtual nodes,...)
+
+### Converting values between nodes
+
+Use a `conversion` connection to parse a reading before applying `factor` and
+`offset`. For example, a sensor reading of `"12.5"` becomes `26.0` here:
+
+~~~yaml
+connections:
+  - name: scale temperature
+    type: conversion
+    in: sensor
+    out: temperature
+    conversion: float
+    factor: 2
+    offset: 1
+~~~
+
+Choose `int` or `float` for numeric input, or `string` for text output (byte
+strings are decoded as UTF-8). With `auto`, text is tried as an integer first,
+then a float. Non-numeric text passes through unchanged. The default, `none`,
+keeps the behavior of a simple connection.
+
+Each input is converted separately, including when `as_dictionary` is enabled.
+If an explicit conversion fails, the connection logs the error and skips the
+entire output update.
